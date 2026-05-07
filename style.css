@@ -1,0 +1,225 @@
+/* --- 1. Global Variables (Modern Palette) --- */
+:root {
+  --primary: #6366f1;       /* Indigo */
+  --primary-dark: #4f46e5;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --bg: #0f172a;            /* Deep Blue/Black */
+  --card-bg: #1e293b;       /* Slate Blue */
+  --text: #f8fafc;          /* Off White */
+  --text-muted: #94a3b8;
+  --glass: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+/* --- 2. Base Styles --- */
+body {
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  background-image: radial-gradient(circle at top right, #1e1b4b, var(--bg));
+  margin: 0;
+  padding: 15px;
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container { 
+  max-width: 800px; 
+  margin: auto; 
+}
+
+h1, h2, h3 { color: #fff; letter-spacing: -0.02em; }
+h1 { text-align: center; margin: 20px 0 30px; font-weight: 800; font-size: 2rem; }
+
+/* --- 3. Premium Layout (Glassmorphism) --- */
+.card {
+  background: var(--card-bg);
+  padding: 24px;
+  margin-bottom: 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s ease;
+}
+
+/* --- 4. Form Elements --- */
+input, select {
+  padding: 12px 16px;
+  margin-top: 8px;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: white;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+button {
+  padding: 12px 20px;
+  cursor: pointer;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover { background: var(--primary-dark); transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+button:disabled { background: #334155; opacity: 0.6; cursor: not-allowed; }
+
+/* --- 5. Timer Section (Epic Display) --- */
+.timer-display {
+  font-size: 5rem;
+  font-weight: 900;
+  text-align: center;
+  margin: 20px 0;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+}
+
+.timer-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.control-box label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn-primary { background: var(--success); }
+.btn-warning { background: var(--warning); color: #000; }
+.btn-danger { background: #475569; } /* Slate for reset */
+
+/* --- 6. Analytics Grid --- */
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.stat-box {
+  background: var(--glass);
+  padding: 16px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.stat-box h3 { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 5px; }
+.stat-box p { font-size: 1.5rem; font-weight: 700; margin: 0; color: var(--primary); }
+
+.chart-container {
+  position: relative;
+  height: 280px; 
+  width: 100%;
+  margin-top: 15px;
+}
+
+/* --- 7. Task List & History --- */
+.task-list { list-style: none; padding: 0; }
+
+.task-list li {
+  background: var(--glass);
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.del-btn {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+  padding: 6px 12px;
+  font-size: 12px;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+.del-btn:hover { background: var(--danger); color: white; }
+
+/* --- 8. Toast Notifications --- */
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toast {
+  background: #fff;
+  color: #0f172a;
+  padding: 12px 24px;
+  border-radius: 50px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* --- 9. Modal Refined --- */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+}
+
+.modal-content {
+  background: var(--card-bg);
+  width: 90%;
+  max-width: 400px;
+  margin: 15vh auto;
+  padding: 30px;
+  border-radius: 24px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+/* --- 10. Mobile Responsive --- */
+@media (max-width: 480px) {
+  .timer-display { font-size: 4rem; }
+  .analytics-grid { grid-template-columns: 1fr; }
+  .timer-controls { grid-template-columns: 1fr; }
+  .button-row { flex-direction: column; }
+  button { width: 100%; }
+}

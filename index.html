@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Planner Pro | Level 7</title>
+    
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Study<span>Pro</span></h1>
+            <p id="quoteDisplay" class="quote">"Small steps lead to big results."</p>
+        </header>
+
+        <main>
+            <!-- 1. Timer Section (Main Engine) -->
+            <section class="card">
+                <div class="timer-controls">
+                    <div class="control-box">
+                        <label for="subjectSelect">Current Subject</label>
+                        <!-- handleSubjectChange() hook fixed here -->
+                        <select id="subjectSelect" onchange="handleSubjectChange()">
+                            <!-- JS options come here -->
+                        </select>
+                    </div>
+                    <div class="control-box">
+                        <label for="customMinutes">Duration (min)</label>
+                        <input type="number" id="customMinutes" value="25" min="1" onchange="setCustomTime()">
+                    </div>
+                </div>
+
+                <div id="timer" class="timer-display">25:00</div>
+
+                <div class="button-row">
+                    <button id="startBtn" onclick="startTimer()">Start Focus</button>
+                    <button id="stopResumeBtn" class="btn-warning" onclick="toggleStopResume()" disabled>Stop</button>
+                    <button class="btn-danger" onclick="resetTimer()">Reset</button>
+                </div>
+            </section>
+
+            <!-- 2. Analytics Grid (Smart Insights) -->
+            <section class="card">
+                <h2>Progress Analytics</h2>
+                <div class="analytics-grid">
+                    <div class="stat-box">
+                        <h3>Studied Today</h3>
+                        <p id="today-time">0 min</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Streak</h3>
+                        <p id="streak-count">0 Days</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Time to Goal</h3>
+                        <p id="goal-left">0 hr</p>
+                    </div>
+                </div>
+
+                <div class="charts-wrapper">
+                    <div class="chart-container">
+                        <canvas id="weeklyChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                </div>
+
+                <div style="margin-top: 25px;">
+                    <h3>Study Breakdown</h3>
+                    <ul id="summaryList" class="task-list"></ul>
+                </div>
+            </section>
+
+            <!-- 3. Goals & Exam Tracker -->
+            <div class="analytics-grid">
+                <section class="card" style="margin-bottom:0">
+                    <h2>Daily Goal</h2>
+                    <div class="input-group">
+                        <input type="number" id="goalHours" placeholder="Target Hours">
+                        <button onclick="saveGoal()">Set</button>
+                    </div>
+                    <div class="progress-info">
+                        <p id="goalText">Goal: 0 Hrs</p>
+                        <progress id="progressBar" value="0" max="100" style="width:100%"></progress>
+                        <p><span id="progressPercent">0%</span> Completed</p>
+                    </div>
+                </section>
+
+                <section class="card" style="margin-bottom:0">
+                    <h2>Exam Countdown</h2>
+                    <div class="input-group">
+                        <input type="date" id="examDate">
+                        <button onclick="setExamDate()">Set</button>
+                    </div>
+                    <h3 id="countdown" style="text-align:center; color:var(--primary); margin-top:15px;">Set Date</h3>
+                </section>
+            </div>
+
+            <!-- 4. Tasks & History -->
+            <section class="card" style="margin-top:20px">
+                <h2>Target Tasks</h2>
+                <div class="input-group">
+                    <input type="text" id="taskInput" placeholder="Add a specific task...">
+                    <button onclick="addTask()">Add Task</button>
+                </div>
+                <ul id="taskList" class="task-list"></ul>
+            </section>
+
+            <section class="card">
+                <h2>Session History</h2>
+                <div id="sessionHistoryList" class="scroll-list"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Subject -->
+    <div id="subjectModal" class="modal">
+        <div class="modal-content">
+            <h3>Add New Subject</h3>
+            <input type="text" id="newSubInput" placeholder="Enter subject name...">
+            <div class="modal-buttons">
+                <button onclick="confirmNewSubject(true)">Save Permanently</button>
+                <button onclick="confirmNewSubject(false)" style="background:#475569">Today Only</button>
+                <button onclick="closeModal()" style="background:none; color:var(--text-muted)">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER (Essential for Level 7) -->
+    <div id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
